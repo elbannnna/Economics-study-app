@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Managerial Economics</title><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1433;color:#e8edff;font:16px system-ui,Segoe UI,Arial}
+.b{max-width:420px;padding:28px;text-align:center}img{width:96px;border-radius:22px}h1{font-size:22px;margin:14px 0 6px}p{color:#9fb0dd;margin:6px 0}
+a,button{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border-radius:14px;border:0;font:700 16px system-ui;cursor:pointer;text-decoration:none}
+.p{background:#4fc1c6;color:#06202a}.s{background:#1a2a66;color:#e8edff}[hidden]{display:none}</style></head>
+<body><div class="b"><img src="icons/icon-192.png" alt=""><h1>Managerial Economics</h1>
+<p>Private study app. Opens only with the owner's Google account.</p><p dir="rtl">تطبيق مذاكرة خاص. بيفتح بحساب جوجل بتاع صاحبه بس.</p>
+<a class="p" id="go" href="https://script.google.com/macros/s/AKfycbwE4n9HVY7lHpJ35X3njBPfIYa7gRgNqb6PMF9XpKYtfl-nyoQhzHHjeBpPwYTDyyya/exec">Open the app · افتح التطبيق</a>
+<button class="s" id="inst" hidden>📲 Install as an app · سطّبه كتطبيق</button>
+<p id="how" style="font-size:13px;margin-top:14px">To install: browser menu ⋮ → Install app / Add to Home screen.<br><span dir="rtl">للتسطيب: من قائمة المتصفح ⋮ ← Install app أو Add to Home screen.</span></p></div>
+<script>
+const GO=document.getElementById('go').href;
+const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone;
+if(standalone) location.replace(GO);
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;document.getElementById('inst').hidden=false;});
+document.getElementById('inst').onclick=async()=>{if(!bip)return;bip.prompt();await bip.userChoice;bip=null;document.getElementById('inst').hidden=true;};
+addEventListener('appinstalled',()=>{document.getElementById('inst').hidden=true;});
+</script></body></html>
