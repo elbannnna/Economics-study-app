@@ -43,7 +43,22 @@ a{color:var(--teal)}
 #side .navh{font-size:11.5px;letter-spacing:.08em;color:var(--mut);opacity:.75;margin:14px 12px 4px;font-weight:800}#side .navh:first-child{margin-top:2px}
 #side .sep{height:1px;background:var(--line);margin:10px 6px}
 #side .hint{font-size:12.5px;line-height:1.9;margin-top:14px}
-main{flex:1;padding:22px 26px 48px;max-width:1180px;margin:0 auto}
+main{flex:1;padding:22px 26px 48px;max-width:1180px;margin:0 auto;min-width:0;transition:max-width .34s}
+/* Mo Dec 19: collapsible side menu. Collapsed = icon rail, page really grows into the space; labels slide back in one by one */
+#side{transition:width .34s cubic-bezier(.22,.9,.24,1),padding .34s cubic-bezier(.22,.9,.24,1);overflow-x:hidden}
+#sideTog{display:flex;align-items:center;gap:10px;width:100%;background:none;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:8px 10px;margin:0 0 10px;font:600 13px var(--tx);cursor:pointer;transition:background .2s,color .2s}
+#sideTog:hover{background:var(--bg2);color:var(--ink)}
+#sideTog .chev{display:inline-grid;place-items:center;width:26px;font-size:16px;transition:transform .34s cubic-bezier(.22,.9,.24,1)}
+#side .nav>span:not(.ic),#sideTog .tl,#side .navh,#side .hint{white-space:nowrap;transition:opacity .22s ease,transform .3s cubic-bezier(.22,.9,.24,1);transition-delay:calc(var(--i,0) * 28ms + 80ms)}
+#side .nav .ic{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+#side .nav:hover .ic{transform:scale(1.15)}
+body.sidec #side{width:76px;padding:16px 10px}
+body.sidec #sideTog .chev{transform:rotate(180deg)}
+body.sidec #side .nav>span:not(.ic),body.sidec #sideTog .tl{opacity:0;transform:translateX(-10px);transition-delay:0s}
+body.sidec #side .nav{gap:0;padding:10px 13px}
+body.sidec #side .navh{opacity:0;height:1px;margin:9px 8px;padding:0;background:var(--line);transition-delay:0s;overflow:hidden}
+body.sidec #side .hint{opacity:0;pointer-events:none;transition-delay:0s}
+
 #bnav{display:none}
 .panel{display:none}.panel.act{display:block;animation:up .25s ease}
 @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
@@ -554,6 +569,7 @@ body.light #tourOv .tc{background:#fff}
 </header>
 <div id="shell">
  <nav id="side">
+  <button id="sideTog" type="button" aria-label="Collapse menu"><span class="chev">«</span><span class="tl" data-ar="صغّر القائمة">Collapse menu</span></button>
   <div class="navh" data-ar="ذاكر">STUDY</div>
   <button class="nav" data-go="home"><span class="ic">🏠</span><span data-ar="النهارده">Today</span></button>
   <button class="nav" data-go="study"><span class="ic">📘</span><span data-ar="الدروس">Lessons</span></button>
