@@ -695,6 +695,7 @@ body.light #tourOv .tc{background:#fff}
 <canvas id="confetti"></canvas>
 <script>/* GitHub shell loader (v43). Signs in with Google, then loads the app (code + lessons) from Mo's private Drive
    through the Apps Script API, and keeps it on the device so the next open is instant. */
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip = e; });
 (function(){
   const API = 'https://script.google.com/macros/s/AKfycbx8f0PT-VEiR5CSIBs-KqXleUpRrPjX1tt2KuV7oK2jWDAV5VgGXqh4PqA2NNOsVDMp/exec', CID = '702391521729-g0qe5p27bf3qo8m1a8ic26v235396kcf.apps.googleusercontent.com', CK = 'meAppCode', DB = 'mgrecon', ST = 'b';
   const AR = (() => { try { const s = JSON.parse(localStorage.getItem('meFinalApp_v1') || '{}'); return s.lang === 'ar'; } catch (e) { return false; } })();
