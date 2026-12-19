@@ -632,8 +632,10 @@ body.light #tourOv.cm .tbub,body.light #tourOv.cm .tarr{background:#fff}
 #hud .brand small .l1{text-transform:uppercase;font-weight:600;color:var(--mut);font-size:8.5px;opacity:.85}
 #hud .brand small .by{font-size:9px;font-weight:600}
 #hud .brand b{font-size:13.5px!important;font-weight:700}
-#hud .logo svg{width:30px!important;height:30px!important}
-@media(max-width:430px){#hud .brand b{font-size:11.5px!important}#hud .logo svg{width:28px!important;height:28px!important}}
+#hud .logo svg{width:26px!important;height:26px!important;border-radius:8px!important}
+@media(max-width:430px){#hud .brand b{font-size:11px!important}#hud .logo svg{width:24px!important;height:24px!important}}
+/* Mo: smaller, tighter brand block in course headers */
+#hud .brand b{font-size:12.5px!important}#hud .brand small .l1{font-size:7.5px!important;margin-top:2px!important}#hud .brand small .by{font-size:8.5px!important;margin-top:1px!important}#hud .logo{margin-inline-end:-2px}
 #arBtn{font:800 12px var(--tx)!important;letter-spacing:.04em;min-width:42px}
 #hud .brand+*{margin-inline-start:auto}
 
@@ -790,14 +792,18 @@ body.simple #p-sheet [data-fm],body.simple #p-sheet [data-gl],body.simple #p-she
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip = e; });
 (function(){
   const API = 'https://script.google.com/macros/s/AKfycbxHH3KWruRhX__UoUo7NChuY4tBgOY2dvyzkCyzu3snTApVmn1s7jlsio-0b7s92PG4/exec', CID = '702391521729-g0qe5p27bf3qo8m1a8ic26v235396kcf.apps.googleusercontent.com', CK = 'meAppCode', DB = 'mgrecon-beta', ST = 'b';
-  const AR = (() => { try { const s = JSON.parse(localStorage.getItem('meFinalApp_v1') || '{}'); return s.lang === 'ar'; } catch (e) { return false; } })();
-  const T = (en, ar) => AR ? ar : en;
+  /* Mo: one language for the hub and all courses: EN / EN+EG / EG. Stored as hubLang; each course follows it. */
+  let LG = (() => { try { const h = localStorage.getItem('hubLang'); if (h) return h; const s = JSON.parse(localStorage.getItem('meFinalApp_v1') || '{}'); return s.lang || 'en'; } catch (e) { return 'en'; } })();
+  const T = (en, ar) => LG === 'ar' ? ar : en;
+  const T2 = (en, ar) => LG === 'enar' ? en + '<span class="hAr">' + ar + '</span>' : T(en, ar);
+  const setLG = l => { LG = l; try { localStorage.setItem('hubLang', l); Object.keys(localStorage).filter(k => /^meFinalApp_v1(_|$)/.test(k)).forEach(k => { const s = JSON.parse(localStorage.getItem(k) || '{}'); s.lang = l; localStorage.setItem(k, JSON.stringify(s)); }); } catch (e) {} };
   window.__apiCall = (fn, args) => fetch(API, {method: 'POST', body: JSON.stringify({fn: fn, args: args || []})})
     .then(r => r.json()).then(j => { if (j.e) throw new Error(j.e); return j.r; });
   const idb = () => new Promise((ok, no) => { const q = indexedDB.open(DB, 1); q.onupgradeneeded = () => q.result.createObjectStore(ST); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
   const iget = k => idb().then(d => new Promise(ok => { const r = d.transaction(ST).objectStore(ST).get(k); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); })).catch(() => null);
   const iput = (k, v) => idb().then(d => new Promise(ok => { const t = d.transaction(ST, 'readwrite'); t.objectStore(ST).put(v, k); t.oncomplete = ok; t.onerror = ok; })).catch(() => {});
   const box = () => { let g = document.getElementById('ghGate'); if (!g) { g = document.createElement('div'); g.id = 'ghGate'; g.style.cssText = 'position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 30% 20%,#1b2c6b,#0b1433 70%);color:#e2e8f0;font-family:system-ui,sans-serif;text-align:center'; document.body.appendChild(g); } return g; };
+  const hubLogo = '<svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><defs><linearGradient id="lgHub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16245a"/><stop offset="1" stop-color="#0b1433"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgHub)"/><path d="M32 15L54 25L32 35L10 25Z" fill="#4fc1c6"/><path d="M19 30V40C19 45 45 45 45 40V30L32 36Z" fill="#f6c453"/><path d="M52 26V39" stroke="#9fb0dd" stroke-width="2.6" stroke-linecap="round"/><circle cx="52" cy="41" r="3.6" fill="#ff6b6b" stroke="#0b1433" stroke-width="1.4"/></svg>';
   const logo = '<svg viewBox="0 0 64 64" width="72" height="72"><rect width="64" height="64" rx="15" fill="#16245a"/><path d="M14 11V50H53" fill="none" stroke="#9fb0dd" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M19 17C27 33 37 41 51 44" fill="none" stroke="#4fc1c6" stroke-width="4.2" stroke-linecap="round"/><path d="M19 44C29 41 39 31 50 17" fill="none" stroke="#f6c453" stroke-width="4.2" stroke-linecap="round"/><circle cx="34.5" cy="34.5" r="4.2" fill="#ef6b6b"/></svg>';
   const BY = '<div style="font-weight:800;font-size:17px;letter-spacing:.3px;background:linear-gradient(90deg,#4fc1c6,#f6c453);-webkit-background-clip:text;background-clip:text;color:transparent">by Mohamed ElBanna</div>';
   const wait = msg => { box().innerHTML = '<div>' + logo + '<h2 style="margin:14px 0 4px">Managerial Economics</h2>' + BY + '<p style="opacity:.8;margin-top:14px">' + msg + '</p></div>'; };
@@ -856,16 +862,75 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
     }).join('');
   };
   let card;
+  /* Mo: the hub is a pie/donut. Each course is a slice with its logo; hovering (or tapping on a phone) pops the slice out
+     and shows the course in the middle with an Open button. 3 courses = 3 slices; more courses just add slices. */
+  const hbRing = H => {
+    const terms = (H.terms && H.terms.length ? H.terms : [{id: '', title: ''}]), tOrd = id => { const k = terms.findIndex(t => t.id === id); return k < 0 ? 99 : k; };
+    const L = H.courses.slice().sort((a, b) => tOrd(a.term || '') - tOrd(b.term || ''));
+    const tName = c => { const t = terms.find(x => x.id === (c.term || '')); return t ? t.title : ''; };
+    const n = Math.max(L.length, 1), R = 98, r = 50, gap = n > 1 ? 1.6 : 0;
+    const pt = (rad, deg) => [(rad * Math.cos(deg * Math.PI / 180)).toFixed(2), (rad * Math.sin(deg * Math.PI / 180)).toFixed(2)];
+    const arc = (a0, a1) => { if (n === 1) return 'M0,-' + R + 'A' + R + ',' + R + ' 0 1 1 0,' + R + 'A' + R + ',' + R + ' 0 1 1 0,-' + R + 'ZM0,-' + r + 'A' + r + ',' + r + ' 0 1 0 0,' + r + 'A' + r + ',' + r + ' 0 1 0 0,-' + r + 'Z';
+      const big = a1 - a0 > 180 ? 1 : 0, A = pt(R, a0), B = pt(R, a1), C = pt(r, a1), D = pt(r, a0);
+      return 'M' + A + 'A' + R + ',' + R + ' 0 ' + big + ' 1 ' + B + 'L' + C + 'A' + r + ',' + r + ' 0 ' + big + ' 0 ' + D + 'Z'; };
+    const sl = L.map((c, k) => { const a0 = -90 + k * 360 / n + gap / 2, a1 = -90 + (k + 1) * 360 / n - gap / 2, mid = (a0 + a1) / 2, off = pt(7, mid), lp = pt(74, mid);
+      const off2 = c.soon || c.locked;
+      const lg = c.logo && /^<svg /.test(c.logo) ? c.logo.replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"').replace(/id="(lg[^"]+)"/, 'id="$1p"').replace(/url\(#(lg[^)]+)\)/, 'url(#$1p)') : '<span class="orbE">' + esc(c.icon || '📘') + '</span>';
+      return {c: c, svg: '<path class="hbSl' + (off2 ? ' off' : '') + '" data-c="' + esc(c.id) + '" d="' + arc(a0, a1) + '" style="--hc:' + esc(c.color || '#4fc1c6') + ';--dx:' + off[0] + 'px;--dy:' + off[1] + 'px;animation-delay:' + (0.1 + k * 0.1).toFixed(2) + 's"/>',
+        lab: '<div class="hbL' + (off2 ? ' off' : '') + '" data-c="' + esc(c.id) + '" style="left:' + (50 + lp[0] / 2.2).toFixed(2) + '%;top:' + (50 + lp[1] / 2.2).toFixed(2) + '%;--hc:' + esc(c.color || '#4fc1c6') + ';--ux:' + off[0] + ';--uy:' + off[1] + ';animation-delay:' + (0.2 + k * 0.1).toFixed(2) + 's"><div class="hbI">' + lg + '</div><b>' + esc(c.short || c.title) + '</b><small>' + (c.soon ? T('Coming soon', 'قريب') : c.locked ? '🔒 ' + T('Locked', 'مقفولة') : esc(tName(c))) + '</small></div>'}; });
+    const legend = terms.map(t => { const k = L.filter(c => (c.term || '') === t.id).length; return '<span class="lgT' + (k ? '' : ' empty') + '"><b>' + esc(t.title) + '</b> ' + esc(t.sub || '') + (k ? '' : ' · ' + T('no courses yet', 'لسه مفيش مواد')) + '</span>'; }).join('');
+    return '<div class="hbRing"><svg class="hbPie" viewBox="-110 -110 220 220" aria-hidden="true"><circle class="hbT" r="105"/>' + sl.map(x => x.svg).join('') + '</svg>' + sl.map(x => x.lab).join('') +
+      '<div class="hbC" id="hubInfo"></div></div><div class="hbLg">' + legend + '</div>';
+  };
+  const ringCss = '.hbRing{--S:min(560px,94vw);position:relative;width:var(--S);height:var(--S);margin:14px auto 4px}' +
+    '.hbPie{position:absolute;inset:0;width:100%;height:100%;overflow:visible}' +
+    '.hbT{fill:none;stroke:rgba(159,176,221,.25);stroke-width:.6;stroke-dasharray:2 3;transform-origin:0 0;animation:spin 120s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}' +
+    '.hbSl{fill:color-mix(in srgb,var(--hc) 20%,#101b45);stroke:color-mix(in srgb,var(--hc) 70%,transparent);stroke-width:.8;cursor:pointer;transition:transform .28s cubic-bezier(.2,1.4,.4,1),fill .2s,filter .2s;animation:hbSlIn .55s cubic-bezier(.2,1.3,.4,1) backwards}' +
+    '@keyframes hbSlIn{from{opacity:0;transform:scale(.7) rotate(-20deg)}to{opacity:1;transform:none}}' +
+    '.hbSl.on{transform:translate(var(--dx),var(--dy));fill:color-mix(in srgb,var(--hc) 42%,#101b45);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--hc) 70%,transparent))}' +
+    '.hbSl.off{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.18)}.hbSl.off.on{fill:rgba(255,255,255,.1)}' +
+    '.hbL{position:absolute;width:21%;text-wrap:balance;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;transition:transform .28s cubic-bezier(.2,1.4,.4,1);animation:hbLbIn .5s ease backwards}@keyframes hbLbIn{from{opacity:0}}' +
+    '.hbL.on{transform:translate(calc(-50% + var(--S) / 220 * var(--ux)),calc(-50% + var(--S) / 220 * var(--uy))) scale(1.06)}' +
+    '.hbI{width:clamp(40px,10vw,58px);height:clamp(40px,10vw,58px);display:flex;align-items:center;justify-content:center}.hbI svg{border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35)}.hbI .orbE{font-size:34px}' +
+    '.hbL b{margin-top:6px;font-size:clamp(11.5px,2.6vw,14px);line-height:1.2}.hbL small{margin-top:2px;font-size:10.5px;font-weight:800;letter-spacing:.5px;color:var(--hc)}.hbL.off{opacity:.55}.hbL.off small{color:#cfd8f5}' +
+    '.hbC{position:absolute;left:50%;top:50%;width:43%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4%;box-sizing:border-box;background:radial-gradient(circle,#16245a,#0b1433 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 40px rgba(79,193,198,.12)}' +
+    '.hbC .in{animation:hbInfoIn .25s ease}@keyframes hbInfoIn{from{opacity:0;transform:scale(.92)}}' +
+    '.hbC svg{width:clamp(30px,7vw,46px);height:auto}.hbC b{display:block;font-size:clamp(12px,2.5vw,15.5px);margin-top:5px;line-height:1.2}.hbC small{display:block;opacity:.7;font-size:clamp(10.5px,2.3vw,12.5px);margin-top:3px;line-height:1.3}' +
+    '.hbC .go{margin-top:8px;border:0;border-radius:999px;padding:8px 18px;background:var(--hc,#4fc1c6);color:#0b1433;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}.hbC .hint{opacity:.55;font-size:11.5px;margin-top:6px}' +
+    '.hbLg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:6px;font-size:12.5px;opacity:.8}.lgT b{margin-inline-end:4px}.lgT.empty{opacity:.5}' +
+    '@media(max-width:600px){.hbRing{--S:min(420px,98vw)}.hbC{width:45%}.hbL{width:24%}.hbL b{font-size:11px}}';
+  const wire = (g, H, go) => {
+    const info = g.querySelector('#hubInfo'); if (!info) return;
+    const hover = matchMedia('(hover:hover) and (min-width:601px)').matches;
+    const home = () => { info.style.removeProperty('--hc'); info.innerHTML = '<div class="in">' + hubLogo + '<b>MBA Hub</b><small>' + esc(H.group || 'Group 1MR') + '</small><div class="hint">' + T(hover ? 'Point at a course' : 'Tap a course', hover ? 'قف على أي مادة' : 'دوس على أي مادة') + '</div></div>'; };
+    let cur = '';
+    const show = id => { if (id === cur) return; cur = id; g.querySelectorAll('.hbSl,.hbL').forEach(x => x.classList.toggle('on', x.dataset.c === id)); if (!id) return home();
+      const c = H.courses.find(x => x.id === id); if (!c) return home();
+      const lg = c.logo && /^<svg /.test(c.logo) ? c.logo.replace(/id="(lg[^"]+)"/, 'id="$1c"').replace(/url\(#(lg[^)]+)\)/, 'url(#$1c)') : '<span class="orbE">' + esc(c.icon || '📘') + '</span>';
+      info.style.setProperty('--hc', c.color || '#4fc1c6');
+      info.innerHTML = '<div class="in">' + lg + '<b>' + esc(c.title) + '</b><small>' + esc(c.sub || '') + '</small>' + (c.soon ? '<div class="hint">' + T('Coming soon', 'قريب') + '</div>' : c.locked ? '<div class="hint">🔒 ' + T('Mohamed needs to open this course for you.', 'محمد لازم يفتحلك المادة دي.') + '</div>' : '<div class="hint">' + T('Click to open', 'دوس عشان تفتح') + '</div>') + '</div>';
+      const b = info.querySelector('.go'); if (b) b.onclick = e => { e.stopPropagation(); go(b.dataset.c); }; };
+    home();
+    g.querySelectorAll('.hbSl').forEach(p => {
+      if (hover) { p.onmouseenter = () => show(p.dataset.c); }
+      p.onclick = e => { e.stopPropagation(); const c = H.courses.find(x => x.id === p.dataset.c); show(p.dataset.c); if (c && !c.soon && !c.locked) setTimeout(() => go(c.id), hover ? 0 : 450); };   /* Mo: no Open button: clicking the slice opens the course; on a phone the info flashes first */
+    });
+    const ringEl = g.querySelector('.hbRing'); if (hover && ringEl) ringEl.onmouseleave = () => show('');
+    g.addEventListener('click', e => { if (!e.target.closest('.hbRing')) show(''); });
+  };
   const chooser = (code, H) => {
     const sp = document.getElementById('splash'); if (sp) sp.style.display = 'none';
     const g = box(); g.style.overflowY = 'auto';
-    card = c => { const lg = c.logo && /^<svg /.test(c.logo) ? c.logo.replace(/width="\d+" height="\d+"/, 'width="62" height="62"') : '<span class="orbE">' + esc(c.icon || '📘') + '</span>';
-      return '<div class="orbW' + (c.soon ? ' soon' : '') + '" style="--hc:' + esc(c.color || '#4fc1c6') + '">' +
+    card = (c, tn) => { const lg = c.logo && /^<svg /.test(c.logo) ? c.logo.replace(/width="\d+" height="\d+"/, 'width="62" height="62"') : '<span class="orbE">' + esc(c.icon || '📘') + '</span>';
+      const lk = !!c.locked;
+      return '<div class="orbW' + (c.soon || lk ? ' soon' : '') + '" style="--hc:' + esc(c.color || '#4fc1c6') + '">' +
         '<button class="orb" data-c="' + esc(c.id) + '" aria-label="' + esc(c.title) + '">' + lg + '</button>' +
-        '<div class="orbT">' + esc(c.short || c.title) + '</div>' + (c.soon ? '<div class="orbS">' + T('Coming soon', 'قريب') + '</div>' : '') +
+        '<div class="orbT">' + esc(c.short || c.title) + '</div>' + (tn && !c.soon && !lk ? '<div class="orbQ">' + esc(tn) + '</div>' : '') + (c.soon ? '<div class="orbS">' + T('Coming soon', 'قريب') + '</div>' : lk ? '<div class="orbS">🔒 ' + T('Locked', 'مقفولة') + '</div>' : '') +
         '<div class="pop" role="dialog"><div class="popH">' + lg + '<div><b>' + esc(c.title) + '</b><small>' + esc(c.sub || '') + '</small></div></div>' +
-        (c.soon ? '<div class="popS">' + T('Coming soon', 'قريب') + '</div>' : '<button class="popGo" data-c="' + esc(c.id) + '">' + T('Open', 'افتح') + ' ›</button>') + '</div></div>'; };
-    g.innerHTML = '<style>.hubW{max-width:760px;width:100%;margin:auto;padding-bottom:40px}' +
+        (c.soon ? '<div class="popS">' + T('Coming soon', 'قريب') + '</div>' : lk ? '<div class="popS">🔒 ' + T('Mohamed needs to open this course for you.', 'محمد لازم يفتحلك المادة دي.') + '</div>' : '<button class="popGo" data-c="' + esc(c.id) + '">' + T('Open', 'افتح') + ' ›</button>') + '</div></div>'; };
+    g.innerHTML = '<style>' + ringCss + '.hubW{max-width:760px;width:100%;margin:auto;padding-bottom:40px}' +
+      '.hubTopBar{position:fixed;top:12px;right:14px;display:flex;align-items:center;gap:8px;z-index:40;height:auto}.hubLang{display:flex;align-items:center;height:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px}.hubLang button{border:0;background:none;color:#cfd8f5;font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}.hubLang button.on{background:#4fc1c6;color:#0b1433}@media(max-width:600px){.hubW{padding-top:40px}}#hubGear{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:999px;width:38px;height:38px;font-size:17px;cursor:pointer}.hAr{display:block;font-size:.78em;opacity:.75;font-weight:600;margin-top:2px}' +
+      '#hubPeople{position:fixed;inset:0;z-index:400;background:rgba(5,10,30,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}#hubPeople .hp{width:min(720px,100%);background:linear-gradient(160deg,#1c2b66,#101b45);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px;text-align:start;box-shadow:0 18px 40px rgba(0,0,0,.5)}#hubPeople h3{margin:0 0 6px}#hubPeople .m{opacity:.7;font-size:13px;margin:0 0 12px}#hubPeople input{background:#0b1433;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:9px 10px;font:inherit;min-width:0}#hubPeople .row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}#hubPeople .b{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}#hubPeople .b.p{background:#4fc1c6;color:#0b1433;border:0}#hubPeople .b.r{color:#ff8a8a}#hubPeople .b.on{background:color-mix(in srgb,var(--hc,#4fc1c6) 30%,transparent);border-color:var(--hc,#4fc1c6)}#hubPeople .u{border-top:1px solid rgba(255,255,255,.1);padding:12px 0}#hubPeople .u.off{opacity:.55}#hubPeople .u small{display:block;opacity:.65;font-size:12px;margin:2px 0 8px}#hubPeople .x{float:right}#hubPeople .lvG{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin-bottom:8px}#hubPeople .lv{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid color-mix(in srgb,var(--hc) 45%,transparent);border-radius:12px;padding:6px 8px;font-size:13px;font-weight:700;transition:background .3s}#hubPeople .lv.ok{background:color-mix(in srgb,var(--hc) 25%,transparent)}#hubPeople select{background:#0b1433;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px;font:inherit;font-size:12.5px}' +
       '.hubSec{margin-top:26px}.hubH{display:flex;align-items:baseline;justify-content:center;gap:10px}.hubH b{font-size:18px;letter-spacing:.6px}.hubH small{opacity:.6;font-size:12.5px}.hubE{opacity:.5;font-size:13px;padding:14px}' +
       '.hubG{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 34px;margin-top:18px}' +
       '.orbW{position:relative;display:flex;flex-direction:column;align-items:center;width:132px;animation:orbIn .5s cubic-bezier(.2,1.4,.4,1) backwards}.orbW:hover,.orbW.sel{z-index:30}' +
@@ -883,8 +948,9 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
       '.popGo{margin-top:12px;width:100%;padding:10px;border:0;border-radius:12px;background:var(--hc);color:#0b1433;font:inherit;font-weight:800;cursor:pointer}.popS{margin-top:10px;opacity:.7;font-size:13px}' +
       '@media(hover:none),(max-width:600px){.orbW:hover .pop{opacity:0;pointer-events:none}.orbW:hover .orb{transform:none}.orbW.sel .orb{transform:scale(1.12)}.pop{position:fixed;top:auto;bottom:16px;left:50%;width:min(420px,calc(100vw - 28px));transform:translate(-50%,20px)}.orbW.sel .pop{opacity:1;pointer-events:auto;transform:translate(-50%,0)}.orbW{width:104px}.orb{width:84px;height:84px}.orb svg{width:52px;height:52px}.hubG{gap:22px 18px}}' +
       '</style>' +
-      '<div class="hubW">' + logo + '<h2 style="margin:12px 0 2px">MBA Hub</h2><p style="opacity:.75;margin:0 0 4px;font-size:14px">' + esc(H.group || 'Group 1MR') + '</p>' + BY +
-      sections(H) +
+      '<div class="hubTopBar"><div class="hubLang" role="group" aria-label="Language">' + [['en', 'EN'], ['enar', 'EN+EG'], ['ar', 'EG']].map(x => '<button data-lg="' + x[0] + '"' + (LG === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>').join('') + '</div>' + (H.admin ? '<button id="hubGear" title="' + T('People and access', 'الناس والصلاحيات') + '">⚙️</button>' : '') + '</div>' +
+      '<div class="hubW">' + BY.replace('<div style="', '<div style="margin-top:6px;') +
+      hbRing(H) +
       '<button id="hubOut" style="margin-top:30px;background:none;border:0;color:#9fb0dd;font:inherit;cursor:pointer;text-decoration:underline">' + T('Sign out', 'خروج') + '</button></div>';
     const go = id => { try { localStorage.setItem(HK, id); sessionStorage.setItem(HK, id); } catch (e) {} openCourse(code, H, H.courses.find(c => c.id === id)); };
     const hover = matchMedia('(hover:hover) and (min-width:601px)').matches;
@@ -892,9 +958,54 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
       if (hover && !w.classList.contains('soon')) return go(b.dataset.c);
       const was = w.classList.contains('sel'); g.querySelectorAll('.orbW.sel').forEach(x => x.classList.remove('sel')); if (!was) w.classList.add('sel'); });
     g.querySelectorAll('.popGo').forEach(b => b.onclick = e => { e.stopPropagation(); go(b.dataset.c); });
-    g.addEventListener('click', e => { if (!e.target.closest('.orbW')) g.querySelectorAll('.orbW.sel').forEach(x => x.classList.remove('sel')); });
+    wire(g, H, go);
     document.getElementById('hubOut').onclick = () => window.__ghSignOut();
+    g.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => { setLG(b.dataset.lg); chooser(code, H); });
+    const gear = document.getElementById('hubGear'); if (gear) gear.onclick = () => people(code, H);
   };
+  /* Mo: from the hub, one people list for all courses: add by Gmail, pick which courses each person opens, pause, delete, copy invite.
+     Simple/Full, free day and reset are per course, inside each course's ⚙. */
+  const LVL = [['hidden', '🙈', 'Hidden', 'مخفية'], ['locked', '🔒', 'Locked', 'مقفولة'], ['simple', '🌱', 'Simple', 'بسيط'], ['full', '🚀', 'Full', 'كامل'], ['trial', '🎁', 'Free Full day', 'يوم كامل مجاني']];
+  const people = (code, H) => {
+    let w = document.getElementById('hubPeople'); if (w) w.remove();
+    w = document.createElement('div'); w.id = 'hubPeople'; document.getElementById('ghGate').appendChild(w);
+    const open = H.courses.filter(c => !c.soon || H.admin);
+    const close = () => w.remove();
+    w.onclick = e => { if (e.target === w) close(); };
+    const shell = inner => '<div class="hp"><button class="b x" id="hpX">✕</button><h3>👥 ' + T2('People and access', 'الناس والصلاحيات') + '</h3><p class="m">' +
+      T('One list for all courses. For each course pick: Hidden (not shown), Locked (shown, says you open it), Simple, Full, or a 24 h free Full day. Reset progress is inside each course (⚙ there).', 'قايمة واحدة لكل المواد. لكل مادة اختار: مخفية (مش بتظهر)، مقفولة (بتظهر وبتقوله إنك لازم تفتحهاله)، بسيط، كامل، أو يوم كامل مجاني 24 ساعة. تصفير التقدم جوه كل مادة (⚙ بتاعتها).') + '</p>' +
+      '<div class="row"><input id="hpMail" type="email" placeholder="' + T('Gmail, e.g. ahmed@gmail.com', 'الجيميل، مثلًا ahmed@gmail.com') + '" style="flex:2;min-width:190px"><input id="hpName" placeholder="' + T('Name', 'الاسم') + '" style="flex:1;min-width:110px"></div>' +
+      '<div class="row" id="hpNew">' + open.map(c => '<button class="b' + (c.id === 'econ' ? ' on' : '') + '" data-nc="' + esc(c.id) + '" style="--hc:' + esc(c.color || '#4fc1c6') + '">' + esc(c.short || c.title) + '</button>').join('') + '<button class="b p" id="hpAdd">➕ ' + T('Add', 'ضيف') + '</button></div>' +
+      '<div id="hpList">' + inner + '</div></div>';
+    const bind = () => {
+      document.getElementById('hpX').onclick = close;
+      w.querySelectorAll('[data-nc]').forEach(b => b.onclick = () => b.classList.toggle('on'));
+      document.getElementById('hpAdd').onclick = () => {
+        const m = document.getElementById('hpMail').value.trim().toLowerCase(), n = document.getElementById('hpName').value.trim() || m.split('@')[0];
+        const L = [...w.querySelectorAll('[data-nc].on')].map(b => b.dataset.nc);
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { document.getElementById('hpMail').focus(); return; }
+        const a = document.getElementById('hpAdd'); a.disabled = true;
+        window.__apiCall('addUser', [n, m, code]).then(id => window.__apiCall('setCourses', [id, L.length ? L : ['econ'], code])).then(load).catch(e => { a.disabled = false; alert(/Already/.test(String(e)) ? T('This email is already on the list.', 'الإيميل ده موجود في القايمة.') : T('Could not add. Try again.', 'معرفتش أضيف. جرّب تاني.')); });
+      };
+    };
+    const row = u => { const mine = Array.isArray(u.courses) ? u.courses : ['econ'];
+      return '<div class="u' + (u.on ? '' : ' off') + '"><b>' + esc(u.name) + '</b> <span style="opacity:.7">' + esc(u.email || '') + '</span><small>' + (u.on ? T('Active', 'شغال') : T('Paused', 'متوقف')) + ' • ' + T('last opened', 'آخر فتح') + ': ' + (u.seen ? new Date(u.seen).toLocaleString() : T('not yet', 'لسه')) + '</small>' +
+        '<div class="lvG">' + open.map(c => { const cur = (u.lv && u.lv[c.id]) || (mine.indexOf(c.id) >= 0 ? 'trial' : 'hidden'); return '<label class="lv" style="--hc:' + esc(c.color || '#4fc1c6') + '"><span>' + esc(c.short || c.title) + '</span><select data-ul="' + esc(u.code) + '" data-c="' + esc(c.id) + '">' + LVL.map(l => '<option value="' + l[0] + '"' + (cur === l[0] ? ' selected' : '') + '>' + l[1] + ' ' + T(l[2], l[3]) + '</option>').join('') + '</select></label>'; }).join('') + '</div>' +
+        '<div class="row"><button class="b" data-cp="' + esc(u.email || '') + '">📋 ' + T('Copy invite', 'انسخ الدعوة') + '</button><button class="b" data-on="' + esc(u.code) + '" data-v="' + (u.on ? 0 : 1) + '">' + (u.on ? '⏸️ ' + T('Pause', 'وقّف') : '▶️ ' + T('Resume', 'شغّل')) + '</button><button class="b r" data-del="' + esc(u.code) + '">🗑️ ' + T('Delete', 'امسح') + '</button></div></div>'; };
+    const load = () => {
+      w.innerHTML = shell('<p class="m">⏳</p>'); bind();
+      window.__apiCall('listUsers', [code]).then(L => {
+        document.getElementById('hpList').innerHTML = L.length ? L.map(row).join('') : '<p class="m">' + T('Nobody added yet.', 'لسه مفيش حد.') + '</p>';
+        w.querySelectorAll('[data-ul]').forEach(s => s.onchange = () => { s.disabled = true; window.__apiCall('setLevel', [s.dataset.ul, s.dataset.c, s.value, code]).then(() => { s.disabled = false; s.closest('.lv').classList.add('ok'); setTimeout(() => s.closest('.lv') && s.closest('.lv').classList.remove('ok'), 1200); }).catch(() => { s.disabled = false; alert(T('Could not save. Try again.', 'ماتحفظش. جرّب تاني.')); load(); }); });
+        w.querySelectorAll('[data-uc]').forEach(b => b.onclick = () => { const L2 = JSON.parse(b.dataset.l), id = b.dataset.c, n = L2.indexOf(id) >= 0 ? L2.filter(x => x !== id) : L2.concat(id); b.disabled = true; window.__apiCall('setCourses', [b.dataset.uc, n, code]).then(load).catch(() => { b.disabled = false; }); });
+        w.querySelectorAll('[data-on]').forEach(b => b.onclick = () => { b.disabled = true; window.__apiCall('setUser', [b.dataset.on, b.dataset.v === '1', code]).then(load).catch(() => { b.disabled = false; }); });
+        w.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T('Tap again to delete', 'دوس تاني عشان تمسح'); return; } b.disabled = true; window.__apiCall('removeUser', [b.dataset.del, code]).then(load).catch(() => { b.disabled = false; }); });
+        w.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { const url = location.origin + location.pathname.replace(/beta\/?$/, ''); const t = '🎓 MBA Hub — 1MR\nby Mohamed ElBanna\n\n🔑 افتح اللينك ده وادخل بحساب جوجل ده: ' + b.dataset.cp + '\n' + url + '\n\n— English —\nOpen ' + url + ' and sign in with ' + b.dataset.cp + '.'; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = '✓ ' + T('Copied', 'اتنسخت'); }).catch(() => prompt('', t)); });
+      }).catch(() => { document.getElementById('hpList').innerHTML = '<p class="m">' + T('Could not load the list. Check your connection.', 'معرفتش أجيب القايمة. اتأكد من النت.') + '</p>'; });
+    };
+    load();
+  };
+
   const openCourse = (code, H, c) => {
     window.__hubCourse = c; window.__hubCourses = H.courses; window.__hubAdmin = !!H.admin;
     iget(cKey(c)).then(k => {
@@ -908,13 +1019,13 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
     });
   };
   const pick = (code, H) => {
-    const open = H.courses.filter(c => !c.soon);
-    if (!open.length) { gate(T('No course is open for this account yet.', 'لسه مفيش مادة مفتوحة للحساب ده.')); return; }
+    const open = H.courses.filter(c => !c.soon && !c.locked);
+    if (!open.length && !H.courses.some(c => c.locked)) { gate(T('No course is open for this account yet.', 'لسه مفيش مادة مفتوحة للحساب ده.')); return; }
     let want = ''; try { want = sessionStorage.getItem(HK) || ''; } catch (e) {} /* Mo: a fresh open always lands on the hub; only a reload inside the same tab stays in the course */
     const force = /[?&]hub=1/.test(location.search);
     const c = open.find(x => x.id === want);
     if (!force && c) return openCourse(code, H, c);
-    if (!force && open.length === 1 && !H.admin) return openCourse(code, H, open[0]);
+    if (!force && open.length === 1 && H.courses.length === 1 && !H.admin) return openCourse(code, H, open[0]);
     chooser(code, H);
   };
   window.__hubSwitch = () => { try { localStorage.removeItem(HK); sessionStorage.removeItem(HK); } catch (e) {} location.href = location.pathname + '?hub=1'; };
