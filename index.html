@@ -694,6 +694,11 @@ body.simple #bnav [data-go="path"]{display:none}
 .clip.sgHide{display:none!important}
 .clipLock{display:inline-flex;margin:6px 0;opacity:.85;cursor:pointer}
 body.simple #p-sheet [data-fm],body.simple #p-sheet [data-gl],body.simple #p-sheet [data-rule]{cursor:default}
+
+/* Dec 19: MBA Hub course chips in admin */
+.hubchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12px}
+.hubchips .chip{font-size:12px;padding:4px 10px}
+.hubchips .chip.on{border-color:var(--teal,#4fc1c6);color:var(--teal,#4fc1c6)}
 </style>
 <meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body>
@@ -735,6 +740,7 @@ body.simple #p-sheet [data-fm],body.simple #p-sheet [data-gl],body.simple #p-she
   </div>
   <div class="sideFoot">
   <button class="nav" data-go="index"><span class="ic">📑</span><span data-ar="الفهرس: كل حاجة">Index: everything</span></button>
+  <button class="nav" id="sideHub" type="button" style="display:none"><span class="ic">🎓</span><span data-ar="كل المواد">All courses</span></button>
   <button class="nav" id="sideSet" type="button"><span class="ic">⚙️</span><span data-ar="الإعدادات">Settings</span></button>
   <button class="nav" id="sideOut" type="button" data-swacc="1"><span class="ic">🚪</span><span data-ar="خروج">Sign out</span></button>
   </div>
@@ -829,20 +835,70 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
     }).catch(() => gate(T('No connection. Try again.', 'مفيش اتصال. جرّب تاني.')));
   };
   const run = js => { const g = document.getElementById('ghGate'); const s = document.createElement('script'); s.textContent = js; document.body.appendChild(s); if (g) g.parentNode.removeChild(g); };
-  const fetchBundle = code => Promise.all([window.__apiCall('getText', ['version.json', code]), window.__apiCall('getText', ['appbundle.js', code])])
-    .then(([v, js]) => { const b = JSON.parse(v).b; iput('app', {b: b, js: js}); return js; });
-  function start(code) {
-    iget('app').then(c => {
-      if (c && c.js && !/[?&]u=/.test(location.search)) {
-        run(c.js);
-        window.__apiCall('getText', ['version.json', code]).then(v => { if (JSON.parse(v).b !== c.b) fetchBundle(code).catch(() => {}); }).catch(() => {});
+  /* Dec 19 (Mo): MBA Hub. After sign-in the person sees their courses; each course is its own bundle in the Drive folder
+     (econ = appbundle.js / version.json, others = appbundle-<id>.js / version-<id>.json). Mo chooses who sees which course. */
+  const HK = 'hubCourse';
+  const bName = c => c.bundle || (c.id === 'econ' ? 'appbundle.js' : 'appbundle-' + c.id + '.js');
+  const vName = c => c.ver || (c.id === 'econ' ? 'version.json' : 'version-' + c.id + '.json');
+  const cKey = c => c.id === 'econ' ? 'app' : 'app:' + c.id;
+  const fetchBundle = (code, c) => Promise.all([window.__apiCall('getText', [vName(c), code]), window.__apiCall('getText', [bName(c), code])])
+    .then(([v, js]) => { const b = JSON.parse(v).b; iput(cKey(c), {b: b, js: js}); return js; });
+  const esc = s => String(s || '').replace(/[&<>"]/g, x => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[x]);
+  const chooser = (code, H) => {
+    const sp = document.getElementById('splash'); if (sp) sp.style.display = 'none';
+    const g = box(); g.style.overflowY = 'auto';
+    const card = c => '<button class="hubC" data-c="' + esc(c.id) + '"' + (c.soon ? ' disabled' : '') + ' style="--hc:' + esc(c.color || '#4fc1c6') + '">' +
+      '<span class="hubI">' + esc(c.icon || '📘') + '</span><span class="hubT"><b>' + esc(c.title) + '</b><small>' + esc(c.sub || '') + '</small></span>' +
+      (c.soon ? '<span class="hubS">' + T('Coming soon', 'قريب') + '</span>' : '<span class="hubA">›</span>') + '</button>';
+    g.innerHTML = '<style>.hubW{max-width:560px;width:100%;margin:auto}.hubG{display:grid;gap:12px;margin-top:18px}' +
+      '.hubC{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#e2e8f0;border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--hc);border-radius:18px;padding:16px;cursor:pointer;font:inherit;transition:transform .15s,background .15s;animation:hubUp .35s ease both}' +
+      '.hubC:hover:not([disabled]){transform:translateY(-2px);background:rgba(255,255,255,.1)}.hubC[disabled]{opacity:.5;cursor:default}' +
+      '.hubC:nth-child(2){animation-delay:.06s}.hubC:nth-child(3){animation-delay:.12s}.hubC:nth-child(4){animation-delay:.18s}' +
+      '@keyframes hubUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}' +
+      '.hubI{font-size:30px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(255,255,255,.06);flex:0 0 52px}' +
+      '.hubT{flex:1;display:flex;flex-direction:column;gap:3px}.hubT b{font-size:16.5px}.hubT small{opacity:.7;font-size:12.5px}' +
+      '.hubA{font-size:26px;opacity:.6}.hubS{font-size:11px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 9px;opacity:.8}</style>' +
+      '<div class="hubW">' + logo + '<h2 style="margin:12px 0 2px">MBA Hub</h2>' + BY +
+      '<p style="opacity:.8;margin:14px 0 0">' + T('Choose a course', 'اختار المادة') + '</p><div class="hubG">' + H.courses.map(card).join('') + '</div>' +
+      '<button id="hubOut" style="margin-top:22px;background:none;border:0;color:#9fb0dd;font:inherit;cursor:pointer;text-decoration:underline">' + T('Sign out', 'خروج') + '</button></div>';
+    g.querySelectorAll('.hubC:not([disabled])').forEach(b => b.onclick = () => { try { localStorage.setItem(HK, b.dataset.c); } catch (e) {} openCourse(code, H, H.courses.find(c => c.id === b.dataset.c)); });
+    document.getElementById('hubOut').onclick = () => window.__ghSignOut();
+  };
+  const openCourse = (code, H, c) => {
+    window.__hubCourse = c; window.__hubCourses = H.courses; window.__hubAdmin = !!H.admin;
+    iget(cKey(c)).then(k => {
+      if (k && k.js && !/[?&]u=/.test(location.search)) {
+        run(k.js);
+        window.__apiCall('getText', [vName(c), code]).then(v => { if (JSON.parse(v).b !== k.b) fetchBundle(code, c).catch(() => {}); }).catch(() => {});
         return;
       }
       wait(T('Loading your lessons…', 'بنحمّل الدروس…'));
-      fetchBundle(code).then(run).catch(e => { if (/NOACCESS|code|Not allowed|denied/i.test(String(e))) { try { localStorage.removeItem(CK); } catch (x) {} gate(''); } else wait(T('No connection. Pull down to try again.', 'مفيش اتصال. جرّب تاني.')); });
+      fetchBundle(code, c).then(run).catch(e => { if (/NOACCESS|code|Not allowed|denied/i.test(String(e))) { try { localStorage.removeItem(CK); } catch (x) {} gate(''); } else wait(T('No connection. Pull down to try again.', 'مفيش اتصال. جرّب تاني.')); });
+    });
+  };
+  const pick = (code, H) => {
+    const open = H.courses.filter(c => !c.soon);
+    if (!open.length) { gate(T('No course is open for this account yet.', 'لسه مفيش مادة مفتوحة للحساب ده.')); return; }
+    let want = ''; try { want = localStorage.getItem(HK) || ''; } catch (e) {}
+    const force = /[?&]hub=1/.test(location.search);
+    const c = open.find(x => x.id === want);
+    if (!force && c) return openCourse(code, H, c);
+    if (!force && open.length === 1 && !H.admin) return openCourse(code, H, open[0]);
+    chooser(code, H);
+  };
+  window.__hubSwitch = () => { try { localStorage.removeItem(HK); } catch (e) {} location.href = location.pathname + '?hub=1'; };
+  function start(code) {
+    const fresh = window.__apiCall('hub', [code]).then(H => { if (H && H.courses) { iput('hub', H); return H; } throw new Error('nohub'); });
+    iget('hub').then(H => {
+      if (H && H.courses) { pick(code, H); fresh.catch(() => {}); return; }
+      wait(T('Opening your courses…', 'بنفتح موادك…'));
+      fresh.then(H2 => pick(code, H2)).catch(e => {
+        if (/NOACCESS|code|Not allowed|denied/i.test(String(e))) { try { localStorage.removeItem(CK); } catch (x) {} gate(''); return; }
+        pick(code, {admin: false, courses: [{id: 'econ', title: 'Managerial Economics'}]});   /* older server without hub(): keep working */
+      });
     });
   }
-  window.__ghSignOut = () => { try { localStorage.removeItem(CK); google.accounts.id.disableAutoSelect(); } catch (e) {} location.href = location.pathname; };
+  window.__ghSignOut = () => { try { localStorage.removeItem(CK); localStorage.removeItem(HK); google.accounts.id.disableAutoSelect(); } catch (e) {} location.href = location.pathname; };
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (/[?&]signin=1/.test(location.search)) { try { localStorage.removeItem(CK); } catch (e) {} }
   const code = (() => { try { return localStorage.getItem(CK) || ''; } catch (e) { return ''; } })();
