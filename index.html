@@ -573,8 +573,16 @@ body.light .askhero{background:radial-gradient(100% 140% at 0% 0%,rgba(124,77,25
 /* v42 Simple / Full modes */
 body.simple #hudStreak,body.simple #hudXP{display:none}
 body.simple .chip:has(#hudStreak),body.simple .chip:has(#hudXP),body.simple #hudRank{display:none!important}
-body.simple #side [data-go="path"],body.simple #side [data-go="labs"],body.simple #side [data-go="apps"],body.simple #side [data-go="exam"],body.simple #side [data-go="grades"],body.simple #side [data-go="badges"],body.simple #side .fx{display:none!important}
-body.simple .fx,body.simple [data-go="asg"],body.simple [data-mgo="asg"],body.simple [data-mgo="path"],body.simple [data-mgo="labs"],body.simple [data-mgo="apps"],body.simple [data-mgo="exam"],body.simple [data-mgo="grades"],body.simple [data-mgo="badges"],body.simple .mh.fx{display:none!important}
+body.simple #side .navh.fo,body.simple #side .fx,body.simple #side [data-go="path"]{display:none!important}
+body.simple #side .navh.fxt{display:block!important}
+.navh.fxt{display:none;color:#f6c453!important}
+body.simple .nav.fo,body.simple #bnav [data-go="asg"],body.simple #bnav [data-go="bank"]{opacity:.62;position:relative}
+body.simple .nav.fo{padding-right:30px}body.simple .nav.fo::after{content:"🔒";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px}
+body.simple #bnav [data-go="asg"]::after,body.simple #bnav [data-go="bank"]::after{content:"🔒";position:absolute;top:2px;right:calc(50% - 22px);font-size:10px}
+.ftz{text-align:center;padding:8px 4px}.ftz .big{font-size:46px}.ftz ul{list-style:none;padding:0;margin:14px auto;max-width:420px;text-align:left}.ftz li{padding:8px 12px;margin:6px 0;border-radius:12px;background:rgba(246,196,83,.08);border:1px solid rgba(246,196,83,.22)}
+body.simple .rmn.k-a,body.simple .rmn.k-f{filter:grayscale(.4);opacity:.7}
+body.simple .rmn.k-a::after,body.simple .rmn.k-f::after{content:'🚀 Full';position:absolute;bottom:-4px;right:-18px;font-size:10px;font-weight:800;background:#f6c453;color:#1a1a1a;border-radius:8px;padding:1px 6px}
+body.simple .fx,body.simple [data-mgo="asg"],body.simple [data-mgo="path"],body.simple [data-mgo="labs"],body.simple [data-mgo="apps"],body.simple [data-mgo="exam"],body.simple [data-mgo="grades"],body.simple [data-mgo="badges"],body.simple .mh.fx{display:none!important}
 .simple-hero{padding:20px 18px}
 .simple-hero .cd{margin:10px 0 14px}
 .askbig{width:100%;border:1px solid rgba(143,227,230,.35);background:linear-gradient(135deg,rgba(79,193,198,.18),rgba(124,92,255,.18));color:var(--ink);border-radius:16px;padding:14px 16px;font:600 15px var(--ui,inherit);text-align:start;cursor:pointer}
@@ -641,16 +649,17 @@ body.light #tourOv .tc{background:#fff}
   <button class="nav" data-go="prep"><span class="ic">🔭</span><span data-ar="المحاضرات الجاية">Next lectures</span></button>
   <button class="nav" data-go="index"><span class="ic">📑</span><span data-ar="الفهرس">Index</span></button>
   <button class="nav" data-go="sheet"><span class="ic">📄</span><span data-ar="القواعد والمعادلات">Rules &amp; formulas</span></button>
-  <div class="navh" data-ar="اتمرن">PRACTISE</div>
-  <button class="nav" data-go="bank"><span class="ic">📝</span><span data-ar="أسئلة التمرين">Practice questions</span></button>
-  <button class="nav" data-go="labs"><span class="ic">🧪</span><span data-ar="الملعب والألعاب">Labs &amp; games</span></button>
-  <div class="navh fx" data-ar="الأسايمنتس والفاينال">ASSIGNMENTS & FINAL</div>
-  <button class="nav" data-go="asg"><span class="ic">📬</span><span data-ar="الأسايمنتس">Assignments</span></button>
-  <button class="nav" data-go="apps"><span class="ic">✍️</span><span data-ar="الفاينال: تمرين كتابة">Final: written practice</span></button>
-  <button class="nav" data-go="exam"><span class="ic">⏱️</span><span data-ar="الفاينال: امتحان تجريبي">Final: mock exam</span></button>
-  <div class="navh fx" data-ar="إنجازي">MY PROGRESS</div>
-  <button class="nav" data-go="grades"><span class="ic">📈</span><span data-ar="إنجازي">My progress</span></button>
-  <button class="nav" data-go="badges"><span class="ic">🏅</span><span data-ar="الرتبة والأوسمة">Rank &amp; badges</span></button>
+  <div class="navh fxt" data-ar="🚀 الوضع الكامل">🚀 FULL MODE</div>
+  <div class="navh fo" data-ar="اتمرن">PRACTISE</div>
+  <button class="nav fo" data-go="bank"><span class="ic">📝</span><span data-ar="أسئلة التمرين">Practice questions</span></button>
+  <button class="nav fo" data-go="labs"><span class="ic">🧪</span><span data-ar="الملعب والألعاب">Labs &amp; games</span></button>
+  <div class="navh fx fo" data-ar="الأسايمنتس والفاينال">ASSIGNMENTS & FINAL</div>
+  <button class="nav fo" data-go="asg"><span class="ic">📬</span><span data-ar="الأسايمنتس">Assignments</span></button>
+  <button class="nav fo" data-go="apps"><span class="ic">✍️</span><span data-ar="الفاينال: تمرين كتابة">Final: written practice</span></button>
+  <button class="nav fo" data-go="exam"><span class="ic">⏱️</span><span data-ar="الفاينال: امتحان تجريبي">Final: mock exam</span></button>
+  <div class="navh fx fo" data-ar="إنجازي">MY PROGRESS</div>
+  <button class="nav fo" data-go="grades"><span class="ic">📈</span><span data-ar="إنجازي">My progress</span></button>
+  <button class="nav fo" data-go="badges"><span class="ic">🏅</span><span data-ar="الرتبة والأوسمة">Rank &amp; badges</span></button>
   <div class="card hint"><b data-ar="⌨️ اختصارات (للكيبورد)">⌨️ Shortcuts</b><br><span class="kbd">1-4</span> / <span class="kbd">A-D</span> <span data-ar="للإجابة">to answer</span><br><span class="kbd">←</span> <span class="kbd">→</span> <span data-ar="للتنقل">to move</span></div>
  </nav>
  <main>
