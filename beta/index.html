@@ -921,7 +921,7 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
   function start(code) {
     const fresh = window.__apiCall('hub', [code, 'beta']).then(H => { if (H && H.courses) { iput('hub', H); return H; } throw new Error('nohub'); });
     iget('hub').then(H => {
-      if (H && H.courses) { pick(code, H); fresh.catch(() => {}); return; }
+      if (H && H.courses) { pick(code, H); fresh.then(H2 => { if (!window.__hubCourse && JSON.stringify(H2) !== JSON.stringify(H)) pick(code, H2); }).catch(() => {}); return; }  /* show the saved list fast, then redraw if the server's list changed */
       wait(T('Opening your courses…', 'بنفتح موادك…'));
       fresh.then(H2 => pick(code, H2)).catch(e => {
         if (/NOACCESS|code|Not allowed|denied/i.test(String(e))) { try { localStorage.removeItem(CK); } catch (x) {} gate(''); return; }
