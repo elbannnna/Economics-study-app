@@ -643,6 +643,20 @@ body.simple #bnav [data-go="path"]{display:none}
  body.bnMini main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
  body.light #bnTog{background:#fff}
 }
+
+/* Dec 19 (Mo): laptop side menu mirrors the phone bar: same order, Index last, Settings and Sign out pinned at the bottom (the phone's More). */
+@media(min-width:821px){
+ #side{display:flex;flex-direction:column}
+ #side{overflow:hidden}
+ #side .sideMain{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+ #side .nav{padding:6px 12px;margin-bottom:1px;font-size:14.5px;line-height:1.3}
+ #side .nav .ic{font-size:17px;line-height:1.3}
+ #side .navh{margin:10px 12px 3px}
+ #side .nav>span:not(.ic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ body.sidec #side .nav{padding:6px 13px}
+ #side .sideFoot{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+ #side .sideFoot .nav{margin-bottom:2px}
+}
 </style>
 <meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body>
@@ -665,24 +679,28 @@ body.simple #bnav [data-go="path"]{display:none}
 <div id="shell">
  <nav id="side">
   <button id="sideTog" type="button" aria-label="Collapse menu"><span class="chev">«</span><span class="tl" data-ar="صغّر القائمة">Collapse menu</span></button>
+  <div class="sideMain">
   <div class="navh" data-ar="ذاكر">STUDY</div>
   <button class="nav" data-go="home"><span class="ic">🗺️</span><span data-ar="الخريطة">Roadmap</span></button>
   <button class="nav" data-go="study"><span class="ic">📘</span><span data-ar="الدروس">Lessons</span></button>
   <button class="nav" data-go="prep"><span class="ic">🔭</span><span data-ar="المحاضرات الجاية">Next lectures</span></button>
-  <button class="nav" data-go="index"><span class="ic">📑</span><span data-ar="الفهرس">Index</span></button>
   <button class="nav" data-go="sheet"><span class="ic">📄</span><span data-ar="القواعد والمعادلات">Rules &amp; formulas</span></button>
   <div class="navh fxt" data-ar="🚀 الوضع الكامل">🚀 FULL MODE</div>
-  <div class="navh fo" data-ar="اتمرن">PRACTISE</div>
+  <div class="navh fo" data-ar="اتمرن واستعد للفاينال">PRACTISE &amp; FINAL</div>
   <button class="nav fo" data-go="bank"><span class="ic">📝</span><span data-ar="أسئلة التمرين">Practice questions</span></button>
-  <button class="nav fo" data-go="labs"><span class="ic">🧪</span><span data-ar="الملعب والألعاب">Labs &amp; games</span></button>
-  <div class="navh fx fo" data-ar="الأسايمنتس والفاينال">ASSIGNMENTS & FINAL</div>
+  <button class="nav fo" data-go="labs"><span class="ic">🧪</span><span data-ar="المعامل والألعاب">Labs &amp; games</span></button>
   <button class="nav fo" data-go="asg"><span class="ic">📬</span><span data-ar="الأسايمنتس">Assignments</span></button>
   <button class="nav fo" data-go="apps"><span class="ic">✍️</span><span data-ar="الفاينال: تمرين كتابة">Final: written practice</span></button>
   <button class="nav fo" data-go="exam"><span class="ic">⏱️</span><span data-ar="الفاينال: امتحان تجريبي">Final: mock exam</span></button>
-  <div class="navh fx fo" data-ar="إنجازي">MY PROGRESS</div>
+  <div class="navh fo" data-ar="إنجازي">MY PROGRESS</div>
   <button class="nav fo" data-go="grades"><span class="ic">📈</span><span data-ar="إنجازي">My progress</span></button>
   <button class="nav fo" data-go="badges"><span class="ic">🏅</span><span data-ar="الرتبة والأوسمة">Rank &amp; badges</span></button>
-  <div class="card hint"><b data-ar="⌨️ اختصارات (للكيبورد)">⌨️ Shortcuts</b><br><span class="kbd">1-4</span> / <span class="kbd">A-D</span> <span data-ar="للإجابة">to answer</span><br><span class="kbd">←</span> <span class="kbd">→</span> <span data-ar="للتنقل">to move</span></div>
+  </div>
+  <div class="sideFoot">
+  <button class="nav" data-go="index"><span class="ic">📑</span><span data-ar="الفهرس: كل حاجة">Index: everything</span></button>
+  <button class="nav" id="sideSet" type="button"><span class="ic">⚙️</span><span data-ar="الإعدادات">Settings</span></button>
+  <button class="nav" id="sideOut" type="button" data-swacc="1"><span class="ic">🚪</span><span data-ar="خروج">Sign out</span></button>
+  </div>
  </nav>
  <main>
   <section class="panel act" id="p-home"><div class="card hl" id="noJs" style="margin-top:20px"><h3>⏳ Loading… / جاري التحميل…</h3><p>If this message stays, the app is open in a viewer that does not run apps (Files, WhatsApp, Drive preview). Open the file in <b>Chrome</b> or <b>Safari</b> instead: tap ⋮ → Open with → Chrome.</p><p dir="rtl" style="text-align:right">لو الرسالة دي فضلت ظاهرة، يبقى الملف مفتوح في برنامج عرض مش بيشغّل التطبيقات (الملفات، الواتساب، معاينة الدرايف). افتحه بـ <b>Chrome</b> أو <b>Safari</b>: دوس ⋮ ← فتح باستخدام ← Chrome.</p></div></section>
