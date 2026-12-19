@@ -44,6 +44,57 @@ a{color:var(--teal)}
 #side .sep{height:1px;background:var(--line);margin:10px 6px}
 #side .hint{font-size:12.5px;line-height:1.9;margin-top:14px}
 main{flex:1;padding:22px 26px 48px;max-width:1180px;margin:0 auto;min-width:0;transition:max-width .34s}
+
+
+/* Dec 19: lesson = one step at a time */
+.lfTop{margin:-4px 0 14px}
+.lfCrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:12px}.lfCrumb b{color:var(--ink)}
+.lfMap{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.lfSteps{display:flex;align-items:center;gap:0;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}.lfSteps::-webkit-scrollbar{display:none}
+.lfS{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--mut);cursor:pointer;flex:none;min-width:64px;padding:0}
+.lfI{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:var(--bg2);border:2px solid var(--line2);transition:transform .2s,background .2s}
+.lfL{font-size:11.5px;font-weight:700;white-space:nowrap}
+.lfS.on .lfI{background:var(--teal);border-color:#8fe3e6;transform:scale(1.12);color:#0b1433}.lfS.on{color:var(--ink)}
+.lfS.past .lfI{background:rgba(79,193,198,.18);border-color:var(--teal);color:#8fe3e6;font-weight:800}
+.lfBar{flex:1;min-width:14px;height:3px;border-radius:3px;background:var(--line2);margin:0 2px 18px}
+.lfNav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.lfNav .btn.p{margin-inline-start:auto}
+.lfLock{margin-inline-start:auto;text-align:end;font-size:13px;color:var(--mut);max-width:360px}
+#p-study .cc-b>[hidden]{display:none!important}
+/* Dec 19: use the laptop width */
+main{max-width:1440px}
+@media(min-width:821px){#modalBox{max-width:min(1100px,92vw)}#vidOv .vbox{max-width:min(1100px,92vw)}.rm,.rmtop{max-width:980px}}
+/* Dec 19: roadmap (start screen) */
+.rmtop{max-width:720px;margin:0 auto 8px}
+.rmhi{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;color:var(--mut);margin-bottom:10px}.rmhi>span:first-child{flex:1;min-width:150px;color:var(--ink);font-size:16px}
+.rmask{width:100%}
+.rmhow{font-size:13px;text-align:center;margin:10px 0 0}
+.rm{max-width:720px;margin:0 auto;padding-bottom:30px}
+.rmu{margin-top:22px}
+.rmuh{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--uc) 26%,transparent),color-mix(in srgb,var(--uc) 8%,transparent));border:1px solid color-mix(in srgb,var(--uc) 45%,transparent);position:sticky;top:calc(var(--hudH) + 6px);z-index:5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rmuh b{display:block;font:800 16px var(--hd)}.rmuh small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.rmun{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--uc);color:#0b1433;font:800 16px var(--hd);flex:none}
+.rmpath{display:flex;flex-direction:column;align-items:center;padding:44px 0 4px}
+.rmrow{display:flex;flex-direction:column;align-items:center;transform:translateX(var(--dx));margin-bottom:14px;width:190px}
+.rmn{position:relative;width:76px;height:76px;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(var(--c) calc(var(--p) * 1%),rgba(255,255,255,.09) 0);display:grid;place-items:center;transition:transform .15s;box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.rmn:hover{transform:translateY(-2px)}.rmn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.rmring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 30%,#101c46);border:2px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.rmic{font-size:27px;line-height:1}
+.rmn.done .rmring{background:linear-gradient(160deg,#f6c453,#e09a2b);border-color:#ffe08a}
+.rmn.lock{background:rgba(255,255,255,.06);cursor:default}.rmn.lock .rmring{background:#1a2550;border-color:#2b3a70;filter:grayscale(1);opacity:.75}
+.rmn.cur{animation:rmpulse 1.8s ease-in-out infinite}
+@keyframes rmpulse{0%,100%{box-shadow:0 6px 0 rgba(0,0,0,.28),0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent)}50%{box-shadow:0 6px 0 rgba(0,0,0,.28),0 0 0 12px transparent}}
+.rmgo{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#fff;color:#0b1433;font:800 12px var(--hd);letter-spacing:.06em;padding:4px 10px;border-radius:9px;white-space:nowrap;animation:rmbob 1.6s ease-in-out infinite}
+.rmgo::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes rmbob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+.rmt{margin-top:8px;text-align:center;font-weight:700;font-size:13.5px;line-height:1.3;max-width:190px}.rmt.lock{color:var(--mut);opacity:.7}
+.rmt .arl{text-align:center}
+.rmn.k-a .rmring,.rmn.k-f .rmring{border-radius:18px}
+.rmsheet{text-align:center}.rmsheet .rmsi{width:64px;height:64px;margin:4px auto 10px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--c) 30%,#101c46);border:2px solid var(--c)}
+.rmsheet h3{margin:0 0 6px}.rmsheet .acts{justify-content:center;margin-top:14px}
+.rmst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}.rmst span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}.rmst span.ok{border-color:var(--teal);color:#8fe3e6}
+body.light .rmring{background:color-mix(in srgb,var(--c) 22%,#fff)}body.light .rmn.lock .rmring{background:#e6eaf5}
+@media(max-width:430px){.rmrow{width:150px}.rmn{width:68px;height:68px}.rmring{width:56px;height:56px}.rmic{font-size:24px}}
 /* Mo Dec 19: collapsible side menu. Collapsed = icon rail, page really grows into the space; labels slide back in one by one */
 #side{transition:width .34s cubic-bezier(.22,.9,.24,1),padding .34s cubic-bezier(.22,.9,.24,1);overflow-x:hidden}
 #sideTog{display:flex;align-items:center;gap:10px;width:100%;background:none;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:8px 10px;margin:0 0 10px;font:600 13px var(--tx);cursor:pointer;transition:background .2s,color .2s}
@@ -317,7 +368,7 @@ body.arm .en{text-align:left}
 #langMenu small{font-size:12px;opacity:.75}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;padding:10px 12px;border:1px dashed #33427a;border-radius:12px;margin:8px 0}
 .legend b{font-family:var(--mono,monospace);color:var(--yel);unicode-bidi:isolate;direction:ltr}
-.simple{background:#13224f;border-inline-start:4px solid var(--teal);padding:8px 12px;border-radius:10px;margin:6px 0 10px;font-size:14.5px;direction:rtl;text-align:right}
+.simple:not(body){background:#13224f;border-inline-start:4px solid var(--teal);padding:8px 12px;border-radius:10px;margin:6px 0 10px;font-size:14.5px;direction:rtl;text-align:right}
 .mini-svg{display:block;max-width:300px;width:100%;margin:10px auto 4px;background:#0d1838;border-radius:12px}
 .asgban{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .case-nums{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
@@ -343,7 +394,7 @@ body.light .smp-r{background:rgba(79,193,198,.1)}
 body.light #toast{background:#1a2a66;color:#fff}
 body.light .wrow{background:#f7f9ff;border-color:#d5dcef}
 body.light #langMenu{background:#fff;border-color:#d5dcef}body.light #langMenu button{color:#14204a}body.light #langMenu button:hover{background:#eef2fb}
-body.light .simple,body.light .case-nums span{background:#eaf6f7}
+body.light .simple:not(body),body.light .case-nums span{background:#eaf6f7}
 body.light .legend{border-color:#c9d2ea}body.light .legend b{color:#9a6b00}
 body.light .hero{background:linear-gradient(135deg,#e6f6f7,#efeafe)}
 body.light .cd div{background:#fff;border-color:#cfd8ea}body.light .cd b{color:#16213e}body.light .cd span{color:#5a6687}
@@ -523,7 +574,7 @@ body.light .askhero{background:radial-gradient(100% 140% at 0% 0%,rgba(124,77,25
 body.simple #hudStreak,body.simple #hudXP{display:none}
 body.simple .chip:has(#hudStreak),body.simple .chip:has(#hudXP),body.simple #hudRank{display:none!important}
 body.simple #side [data-go="path"],body.simple #side [data-go="labs"],body.simple #side [data-go="apps"],body.simple #side [data-go="exam"],body.simple #side [data-go="grades"],body.simple #side [data-go="badges"],body.simple #side .fx{display:none!important}
-body.simple [data-go="asg"],body.simple [data-mgo="asg"],body.simple [data-mgo="path"],body.simple [data-mgo="labs"],body.simple [data-mgo="apps"],body.simple [data-mgo="exam"],body.simple [data-mgo="grades"],body.simple [data-mgo="badges"],body.simple .mh.fx{display:none!important}
+body.simple .fx,body.simple [data-go="asg"],body.simple [data-mgo="asg"],body.simple [data-mgo="path"],body.simple [data-mgo="labs"],body.simple [data-mgo="apps"],body.simple [data-mgo="exam"],body.simple [data-mgo="grades"],body.simple [data-mgo="badges"],body.simple .mh.fx{display:none!important}
 .simple-hero{padding:20px 18px}
 .simple-hero .cd{margin:10px 0 14px}
 .askbig{width:100%;border:1px solid rgba(143,227,230,.35);background:linear-gradient(135deg,rgba(79,193,198,.18),rgba(124,92,255,.18));color:var(--ink);border-radius:16px;padding:14px 16px;font:600 15px var(--ui,inherit);text-align:start;cursor:pointer}
@@ -555,8 +606,12 @@ body.light #tourOv .tc{background:#fff}
 #hud .brand small{display:block!important;white-space:nowrap;overflow:visible!important;line-height:1}
 #hud .brand small .sep{display:none!important}
 #hud .brand small .l1,#hud .brand small .by{display:block!important;width:max-content;white-space:nowrap;margin-top:3px}
-#hud .brand small .l1{text-transform:uppercase;font-weight:700;color:var(--mut);font-size:10.5px}
-#hud .brand small .by{font-size:11px}
+#hud .brand small .l1{text-transform:uppercase;font-weight:600;color:var(--mut);font-size:8.5px;opacity:.85}
+#hud .brand small .by{font-size:9px;font-weight:600}
+#hud .brand b{font-size:13.5px!important;font-weight:700}
+#hud .logo svg{width:30px!important;height:30px!important}
+@media(max-width:430px){#hud .brand b{font-size:11.5px!important}#hud .logo svg{width:28px!important;height:28px!important}}
+#arBtn{font:800 12px var(--tx)!important;letter-spacing:.04em;min-width:42px}
 #hud .brand+*{margin-inline-start:auto}
 </style>
 <meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><script src="https://accounts.google.com/gsi/client" async defer></script></head>
@@ -581,9 +636,8 @@ body.light #tourOv .tc{background:#fff}
  <nav id="side">
   <button id="sideTog" type="button" aria-label="Collapse menu"><span class="chev">«</span><span class="tl" data-ar="صغّر القائمة">Collapse menu</span></button>
   <div class="navh" data-ar="ذاكر">STUDY</div>
-  <button class="nav" data-go="home"><span class="ic">🏠</span><span data-ar="النهارده">Today</span></button>
+  <button class="nav" data-go="home"><span class="ic">🗺️</span><span data-ar="الخريطة">Roadmap</span></button>
   <button class="nav" data-go="study"><span class="ic">📘</span><span data-ar="الدروس">Lessons</span></button>
-  <button class="nav" data-go="path"><span class="ic">🗺️</span><span data-ar="خريطة المادة">Course map</span></button>
   <button class="nav" data-go="prep"><span class="ic">🔭</span><span data-ar="المحاضرات الجاية">Next lectures</span></button>
   <button class="nav" data-go="index"><span class="ic">📑</span><span data-ar="الفهرس">Index</span></button>
   <button class="nav" data-go="sheet"><span class="ic">📄</span><span data-ar="القواعد والمعادلات">Rules &amp; formulas</span></button>
@@ -621,7 +675,7 @@ body.light #tourOv .tc{background:#fff}
  </main>
 </div>
 <nav id="bnav">
- <button data-go="home"><span class="ic">🏠</span><span data-ar="النهارده">Today</span></button>
+ <button data-go="home"><span class="ic">🗺️</span><span data-ar="الخريطة">Roadmap</span></button>
  <button data-go="study"><span class="ic">📘</span><span data-ar="الدروس">Lessons</span></button>
  <button data-go="bank"><span class="ic">📝</span><span data-ar="التمرين">Practise</span></button>
  <button data-go="asg"><span class="ic">📬</span><span data-ar="الأسايمنتس">Assignments</span></button>
