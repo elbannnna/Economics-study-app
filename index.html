@@ -576,9 +576,9 @@ body.simple .chip:has(#hudStreak),body.simple .chip:has(#hudXP),body.simple #hud
 body.simple #side .navh.fo,body.simple #side .fx,body.simple #side [data-go="path"]{display:none!important}
 body.simple #side .navh.fxt{display:block!important}
 .navh.fxt{display:none;color:#f6c453!important}
-body.simple .nav.fo,body.simple #bnav [data-go="asg"],body.simple #bnav [data-go="bank"]{opacity:.62;position:relative}
+body.simple .nav.fo,body.simple #bnav button.fo{opacity:.62;position:relative}
 body.simple .nav.fo{padding-right:30px}body.simple .nav.fo::after{content:"🔒";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px}
-body.simple #bnav [data-go="asg"]::after,body.simple #bnav [data-go="bank"]::after{content:"🔒";position:absolute;top:2px;right:calc(50% - 22px);font-size:10px}
+body.simple #bnav button.fo::after{content:"🔒";position:absolute;top:2px;right:calc(50% - 22px);font-size:10px}
 .ftz{text-align:center;padding:8px 4px}.ftz .big{font-size:46px}.ftz ul{list-style:none;padding:0;margin:14px auto;max-width:420px;text-align:left}.ftz li{padding:8px 12px;margin:6px 0;border-radius:12px;background:rgba(246,196,83,.08);border:1px solid rgba(246,196,83,.22)}
 body.simple .rmn.k-a,body.simple .rmn.k-f{filter:grayscale(.4);opacity:.7}
 body.simple .rmn.k-a::after,body.simple .rmn.k-f::after{content:'🚀 Full';position:absolute;bottom:-4px;right:-18px;font-size:10px;font-weight:800;background:#f6c453;color:#1a1a1a;border-radius:8px;padding:1px 6px}
@@ -621,6 +621,28 @@ body.light #tourOv .tc{background:#fff}
 @media(max-width:430px){#hud .brand b{font-size:11.5px!important}#hud .logo svg{width:28px!important;height:28px!important}}
 #arBtn{font:800 12px var(--tx)!important;letter-spacing:.04em;min-width:42px}
 #hud .brand+*{margin-inline-start:auto}
+
+/* Dec 19 (Mo): phone bottom bar = every section on a sideways slider, More = Settings + Sign out only */
+#bnavS{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:2px;mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%)}
+#bnavS::-webkit-scrollbar{display:none}
+#bnavS button{flex:0 0 auto;min-width:68px;scroll-snap-align:start}
+#bnav #moreBtn{flex:0 0 58px;border-left:1px solid var(--line);border-radius:0 14px 14px 0}
+body.simple #bnav [data-go="path"]{display:none}
+
+#bnTog{display:none}
+/* Dec 19 (Mo): phone bottom bar folds like the laptop menu. Folded = icons only and a slimmer bar, the page gains the space; unfolding brings the names back one by one. */
+@media(max-width:820px){
+ #bnTog{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));z-index:61;width:46px;height:18px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:rgba(11,20,51,.96);color:var(--mut);font-size:11px;line-height:16px;padding:0;display:block;transition:bottom .32s cubic-bezier(.2,.8,.2,1)}
+ #bnTog i{display:inline-block;font-style:normal;transition:transform .32s}
+ body.bnMini #bnTog{bottom:calc(46px + env(safe-area-inset-bottom))}
+ body.bnMini #bnTog i{transform:rotate(180deg)}
+ #bnav button{transition:min-height .32s cubic-bezier(.2,.8,.2,1),padding .32s}
+ #bnav button>span:not(.ic){display:block;max-height:16px;opacity:1;transform:none;overflow:hidden;transition:max-height .28s,opacity .26s,transform .3s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 40ms)}
+ body.bnMini #bnav button{min-height:36px;padding:2px}
+ body.bnMini #bnav button>span:not(.ic){max-height:0;opacity:0;transform:translateY(6px);transition-delay:0s}
+ body.bnMini main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ body.light #bnTog{background:#fff}
+}
 </style>
 <meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body>
@@ -683,11 +705,20 @@ body.light #tourOv .tc{background:#fff}
   <section class="panel" id="p-handouts"></section>
  </main>
 </div>
-<nav id="bnav">
+<button id="bnTog" aria-label="Fold the bottom bar"><i>⌄</i></button><nav id="bnav"><div id="bnavS">
  <button data-go="home"><span class="ic">🗺️</span><span data-ar="الخريطة">Roadmap</span></button>
  <button data-go="study"><span class="ic">📘</span><span data-ar="الدروس">Lessons</span></button>
- <button data-go="bank"><span class="ic">📝</span><span data-ar="التمرين">Practise</span></button>
- <button data-go="asg"><span class="ic">📬</span><span data-ar="الأسايمنتس">Assignments</span></button>
+ <button data-go="prep"><span class="ic">🔭</span><span data-ar="الجاية">Next</span></button>
+ <button data-go="sheet"><span class="ic">📄</span><span data-ar="القواعد">Rules</span></button>
+ <button data-go="bank" class="fo"><span class="ic">📝</span><span data-ar="التمرين">Practise</span></button>
+ <button data-go="labs" class="fo"><span class="ic">🧪</span><span data-ar="المعامل">Labs</span></button>
+ <button data-go="asg" class="fo"><span class="ic">📬</span><span data-ar="الأسايمنتس">Assignments</span></button>
+ <button data-go="apps" class="fo"><span class="ic">✍️</span><span data-ar="الفاينال">Final</span></button>
+ <button data-go="exam" class="fo"><span class="ic">⏱️</span><span data-ar="امتحان تجريبي">Mock exam</span></button>
+ <button data-go="grades" class="fo"><span class="ic">📈</span><span data-ar="إنجازي">Progress</span></button>
+ <button data-go="badges" class="fo"><span class="ic">🏅</span><span data-ar="الأوسمة">Badges</span></button>
+ <button data-go="index"><span class="ic">📑</span><span data-ar="الفهرس">Index</span></button>
+</div>
  <button id="moreBtn"><span class="ic">☰</span><span data-ar="المزيد">More</span></button>
 </nav>
 <div id="modal"><div id="modalBox"><button class="btn sm" id="modalX" aria-label="Close">✕</button><div id="modalBody"></div></div></div>
@@ -714,11 +745,25 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
     const g = box();
     g.innerHTML = '<div style="max-width:380px">' + logo + '<h2 style="margin:14px 0 4px">Managerial Economics</h2><p style="opacity:.75;margin:0 0 4px;font-size:14px">MBA - Group 1MR</p>' + BY + '<div style="height:18px"></div>' +
       '<p style="margin:0 0 14px">' + T('Sign in with the Google account that was added for you.', 'ادخل بحساب جوجل اللي اتضاف ليك.') + '</p><div id="gBtn" style="display:flex;justify-content:center;min-height:44px"></div>' +
-      (err ? '<p style="color:#f6c453;margin-top:14px">' + err + '</p>' : '') + '</div>';
+      (err ? '<p style="color:#f6c453;margin-top:14px">' + err + '</p>' : '') + (standalone() ? '' : '<div style="margin-top:22px"><button id="ghInst" style="background:rgba(255,255,255,.08);color:#e2e8f0;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer">📲 ' + T('Install the app', 'سطّب التطبيق') + '</button><div id="ghInstHow" style="font-size:13.5px;opacity:.85;margin-top:10px;line-height:1.5"></div></div>') + '</div>';
+    const ib = document.getElementById('ghInst'); if (ib) ib.onclick = installNow;
     const draw = () => { try { google.accounts.id.initialize({client_id: CID, callback: onCred, auto_select: true, itp_support: true, use_fedcm_for_prompt: true});
       google.accounts.id.renderButton(document.getElementById('gBtn'), {theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: AR ? 'ar' : 'en'}); } catch (e) { setTimeout(draw, 300); } };
     if (window.google && google.accounts && google.accounts.id) draw(); else { const t = setInterval(() => { if (window.google && google.accounts && google.accounts.id) { clearInterval(t); draw(); } }, 200); }
   };
+  const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+  /* Dec 19 (Mo): one tap install where the browser allows it (Chrome, Edge, Brave, Samsung on Android and laptops); iPhone/iPad Safari only allows Share > Add to Home Screen, so we show those two steps. */
+  const installNow = async () => {
+    const how = document.getElementById('ghInstHow'), ua = navigator.userAgent || '';
+    if (window.__bip) { try { window.__bip.prompt(); const c = await window.__bip.userChoice; window.__bip = null; if (how) how.textContent = c && c.outcome === 'accepted' ? T('Installed. Open it from its icon.', 'اتسطّب. افتحه من الأيقونة.') : ''; } catch (e) {} return; }
+    if (!how) return;
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) how.innerHTML = T('On iPhone/iPad: in <b>Safari</b> tap Share ⬆️ then <b>Add to Home Screen</b>.', 'على الآيفون/الآيباد: في <b>Safari</b> دوس مشاركة ⬆️ وبعدين <b>Add to Home Screen</b>.');
+    else if (/Android/i.test(ua)) how.innerHTML = T('Tap ⋮ in the browser, then <b>Install app</b> or <b>Add to Home screen</b>.', 'دوس ⋮ في المتصفح، وبعدين <b>Install app</b> أو <b>Add to Home screen</b>.');
+    else if (/Firefox/i.test(ua)) how.innerHTML = T('Firefox can\'t install apps. Open this link in Chrome or Edge and press this button again.', 'Firefox مابيسطّبش تطبيقات. افتح اللينك في Chrome أو Edge ودوس الزرار تاني.');
+    else if (/Safari/i.test(ua) && !/Chrome|Edg/i.test(ua)) how.innerHTML = T('In Safari on Mac: File menu → <b>Add to Dock</b>.', 'في Safari على الماك: قايمة File ← <b>Add to Dock</b>.');
+    else how.innerHTML = T('Click the install icon at the right end of the address bar, or ⋮ → <b>Install</b>.', 'دوس أيقونة التسطيب في آخر شريط العنوان، أو ⋮ ← <b>Install</b>.');
+  };
+  addEventListener('beforeinstallprompt', () => { const h = document.getElementById('ghInstHow'); if (h) h.textContent = ''; });
   const onCred = resp => {
     wait(T('Signing you in…', 'بندخّلك…'));
     window.__apiCall('signin', [resp.credential]).then(r => {
