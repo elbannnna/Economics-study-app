@@ -516,6 +516,7 @@ body.light #modePick .mp{background:#fff}
 .tdots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}.tdots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.2)}.tdots i.on{width:20px;background:#8fe3e6}
 .tbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 body.light #tourOv .tc{background:#fff}
+.bybig{font-weight:800;font-size:17px;letter-spacing:.3px;background:linear-gradient(90deg,#4fc1c6,#f6c453);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 10px}.bybig.sm{font-size:13.5px;margin:0}
 </style>
 <meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body>
@@ -600,11 +601,12 @@ body.light #tourOv .tc{background:#fff}
   const iput = (k, v) => idb().then(d => new Promise(ok => { const t = d.transaction(ST, 'readwrite'); t.objectStore(ST).put(v, k); t.oncomplete = ok; t.onerror = ok; })).catch(() => {});
   const box = () => { let g = document.getElementById('ghGate'); if (!g) { g = document.createElement('div'); g.id = 'ghGate'; g.style.cssText = 'position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 30% 20%,#1b2c6b,#0b1433 70%);color:#e2e8f0;font-family:system-ui,sans-serif;text-align:center'; document.body.appendChild(g); } return g; };
   const logo = '<svg viewBox="0 0 64 64" width="72" height="72"><rect width="64" height="64" rx="15" fill="#16245a"/><path d="M14 11V50H53" fill="none" stroke="#9fb0dd" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M19 17C27 33 37 41 51 44" fill="none" stroke="#4fc1c6" stroke-width="4.2" stroke-linecap="round"/><path d="M19 44C29 41 39 31 50 17" fill="none" stroke="#f6c453" stroke-width="4.2" stroke-linecap="round"/><circle cx="34.5" cy="34.5" r="4.2" fill="#ef6b6b"/></svg>';
-  const wait = msg => { box().innerHTML = '<div>' + logo + '<h2 style="margin:14px 0 6px">Managerial Economics</h2><p style="opacity:.8">' + msg + '</p></div>'; };
+  const BY = '<div style="font-weight:800;font-size:17px;letter-spacing:.3px;background:linear-gradient(90deg,#4fc1c6,#f6c453);-webkit-background-clip:text;background-clip:text;color:transparent">by Mohamed ElBanna</div>';
+  const wait = msg => { box().innerHTML = '<div>' + logo + '<h2 style="margin:14px 0 4px">Managerial Economics</h2>' + BY + '<p style="opacity:.8;margin-top:14px">' + msg + '</p></div>'; };
   const gate = err => {
     const sp = document.getElementById('splash'); if (sp) sp.style.display = 'none';
     const g = box();
-    g.innerHTML = '<div style="max-width:380px">' + logo + '<h2 style="margin:14px 0 4px">Managerial Economics</h2><p style="opacity:.75;margin:0 0 18px;font-size:14px">MBA - Group 1MR · by Mohamed ElBanna</p>' +
+    g.innerHTML = '<div style="max-width:380px">' + logo + '<h2 style="margin:14px 0 4px">Managerial Economics</h2><p style="opacity:.75;margin:0 0 4px;font-size:14px">MBA - Group 1MR</p>' + BY + '<div style="height:18px"></div>' +
       '<p style="margin:0 0 14px">' + T('Sign in with the Google account that was added for you.', 'ادخل بحساب جوجل اللي اتضاف ليك.') + '</p><div id="gBtn" style="display:flex;justify-content:center;min-height:44px"></div>' +
       (err ? '<p style="color:#f6c453;margin-top:14px">' + err + '</p>' : '') + '</div>';
     const draw = () => { try { google.accounts.id.initialize({client_id: CID, callback: onCred, auto_select: true, itp_support: true, use_fedcm_for_prompt: true});
