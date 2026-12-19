@@ -859,22 +859,40 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
   const chooser = (code, H) => {
     const sp = document.getElementById('splash'); if (sp) sp.style.display = 'none';
     const g = box(); g.style.overflowY = 'auto';
-    card = c => '<button class="hubC" data-c="' + esc(c.id) + '"' + (c.soon ? ' disabled' : '') + ' style="--hc:' + esc(c.color || '#4fc1c6') + '">' +
-      '<span class="hubI">' + esc(c.icon || '📘') + '</span><span class="hubT"><b>' + esc(c.title) + '</b><small>' + esc(c.sub || '') + '</small></span>' +
-      (c.soon ? '<span class="hubS">' + T('Coming soon', 'قريب') + '</span>' : '<span class="hubA">›</span>') + '</button>';
-    g.innerHTML = '<style>.hubW{max-width:560px;width:100%;margin:auto}.hubG{display:grid;gap:12px;margin-top:18px}' +
-      '.hubC{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#e2e8f0;border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--hc);border-radius:18px;padding:16px;cursor:pointer;font:inherit;transition:transform .15s,background .15s;animation:hubUp .35s ease both}' +
-      '.hubC:hover:not([disabled]){transform:translateY(-2px);background:rgba(255,255,255,.1)}.hubC[disabled]{opacity:.5;cursor:default}' +
-      '.hubC:nth-child(2){animation-delay:.06s}.hubC:nth-child(3){animation-delay:.12s}.hubC:nth-child(4){animation-delay:.18s}' +
-      '@keyframes hubUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}' +
-      '.hubI{font-size:30px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(255,255,255,.06);flex:0 0 52px}' +
-      '.hubT{flex:1;display:flex;flex-direction:column;gap:3px}.hubT b{font-size:16.5px}.hubT small{opacity:.7;font-size:12.5px}' +
-      '.hubSec{margin-top:22px;text-align:start}.hubH{display:flex;align-items:baseline;gap:10px;padding:0 4px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:6px}.hubH b{font-size:18px;letter-spacing:.5px}.hubH small{opacity:.65;font-size:12.5px}.hubSec .hubG{margin-top:12px}.hubE{opacity:.55;font-size:13px;padding:12px 4px}' +
-      '.hubA{font-size:26px;opacity:.6}.hubS{font-size:11px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 9px;opacity:.8}</style>' +
+    card = c => { const lg = c.logo && /^<svg /.test(c.logo) ? c.logo.replace(/width="\d+" height="\d+"/, 'width="62" height="62"') : '<span class="orbE">' + esc(c.icon || '📘') + '</span>';
+      return '<div class="orbW' + (c.soon ? ' soon' : '') + '" style="--hc:' + esc(c.color || '#4fc1c6') + '">' +
+        '<button class="orb" data-c="' + esc(c.id) + '" aria-label="' + esc(c.title) + '">' + lg + '</button>' +
+        '<div class="orbT">' + esc(c.short || c.title) + '</div>' + (c.soon ? '<div class="orbS">' + T('Coming soon', 'قريب') + '</div>' : '') +
+        '<div class="pop" role="dialog"><div class="popH">' + lg + '<div><b>' + esc(c.title) + '</b><small>' + esc(c.sub || '') + '</small></div></div>' +
+        (c.soon ? '<div class="popS">' + T('Coming soon', 'قريب') + '</div>' : '<button class="popGo" data-c="' + esc(c.id) + '">' + T('Open', 'افتح') + ' ›</button>') + '</div></div>'; };
+    g.innerHTML = '<style>.hubW{max-width:760px;width:100%;margin:auto;padding-bottom:40px}' +
+      '.hubSec{margin-top:26px}.hubH{display:flex;align-items:baseline;justify-content:center;gap:10px}.hubH b{font-size:18px;letter-spacing:.6px}.hubH small{opacity:.6;font-size:12.5px}.hubE{opacity:.5;font-size:13px;padding:14px}' +
+      '.hubG{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 34px;margin-top:18px}' +
+      '.orbW{position:relative;display:flex;flex-direction:column;align-items:center;width:132px;animation:orbIn .5s cubic-bezier(.2,1.4,.4,1) backwards}.orbW:hover,.orbW.sel{z-index:30}' +
+      '.orbW:nth-child(2){animation-delay:.08s}.orbW:nth-child(3){animation-delay:.16s}.orbW:nth-child(4){animation-delay:.24s}' +
+      '@keyframes orbIn{from{opacity:0;transform:scale(.6) translateY(14px)}to{opacity:1;transform:none}}' +
+      '@keyframes orbF{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
+      '.orb{position:relative;width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.14),rgba(255,255,255,.03) 60%);box-shadow:0 0 0 3px var(--hc),0 0 0 9px rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .25s;animation:orbF 4.5s ease-in-out infinite}' +
+      '.orbW:nth-child(2) .orb{animation-delay:-1.5s}.orbW:nth-child(3) .orb{animation-delay:-3s}' +
+      '.orb svg{border-radius:16px}.orbE{font-size:44px}' +
+      '.orbW:hover .orb,.orbW.sel .orb{transform:scale(1.12);box-shadow:0 0 0 3px var(--hc),0 0 0 12px color-mix(in srgb,var(--hc) 22%,transparent),0 0 34px color-mix(in srgb,var(--hc) 55%,transparent);animation-play-state:paused}' +
+      '.orbW.soon .orb{filter:grayscale(.75);opacity:.55}.orbT{margin-top:12px;font-weight:700;font-size:14px;line-height:1.25;max-width:132px}.orbS{margin-top:5px;font-size:10.5px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 8px;opacity:.75}' +
+      '.pop{position:absolute;top:118px;left:50%;z-index:5;width:260px;text-align:start;background:linear-gradient(160deg,#1c2b66,#101b45);border:1px solid rgba(255,255,255,.16);border-top:3px solid var(--hc);border-radius:16px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translate(-50%,-6px) scale(.92);transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1)}' +
+      '.orbW:hover .pop,.orbW.sel .pop{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}' +
+      '.popH{display:flex;gap:10px;align-items:center}.popH svg{width:40px;height:40px;flex:0 0 40px;border-radius:10px}.popH .orbE{font-size:28px}.popH b{display:block;font-size:15px}.popH small{display:block;opacity:.7;font-size:12px;margin-top:2px}' +
+      '.popGo{margin-top:12px;width:100%;padding:10px;border:0;border-radius:12px;background:var(--hc);color:#0b1433;font:inherit;font-weight:800;cursor:pointer}.popS{margin-top:10px;opacity:.7;font-size:13px}' +
+      '@media(hover:none),(max-width:600px){.orbW:hover .pop{opacity:0;pointer-events:none}.orbW:hover .orb{transform:none}.orbW.sel .orb{transform:scale(1.12)}.pop{position:fixed;top:auto;bottom:16px;left:50%;width:min(420px,calc(100vw - 28px));transform:translate(-50%,20px)}.orbW.sel .pop{opacity:1;pointer-events:auto;transform:translate(-50%,0)}.orbW{width:104px}.orb{width:84px;height:84px}.orb svg{width:52px;height:52px}.hubG{gap:22px 18px}}' +
+      '</style>' +
       '<div class="hubW">' + logo + '<h2 style="margin:12px 0 2px">MBA Hub</h2><p style="opacity:.75;margin:0 0 4px;font-size:14px">' + esc(H.group || 'Group 1MR') + '</p>' + BY +
       sections(H) +
-      '<button id="hubOut" style="margin-top:22px;background:none;border:0;color:#9fb0dd;font:inherit;cursor:pointer;text-decoration:underline">' + T('Sign out', 'خروج') + '</button></div>';
-    g.querySelectorAll('.hubC:not([disabled])').forEach(b => b.onclick = () => { try { localStorage.setItem(HK, b.dataset.c); } catch (e) {} openCourse(code, H, H.courses.find(c => c.id === b.dataset.c)); });
+      '<button id="hubOut" style="margin-top:30px;background:none;border:0;color:#9fb0dd;font:inherit;cursor:pointer;text-decoration:underline">' + T('Sign out', 'خروج') + '</button></div>';
+    const go = id => { try { localStorage.setItem(HK, id); sessionStorage.setItem(HK, id); } catch (e) {} openCourse(code, H, H.courses.find(c => c.id === id)); };
+    const hover = matchMedia('(hover:hover) and (min-width:601px)').matches;
+    g.querySelectorAll('.orb').forEach(b => b.onclick = e => { e.stopPropagation(); const w = b.closest('.orbW');
+      if (hover && !w.classList.contains('soon')) return go(b.dataset.c);
+      const was = w.classList.contains('sel'); g.querySelectorAll('.orbW.sel').forEach(x => x.classList.remove('sel')); if (!was) w.classList.add('sel'); });
+    g.querySelectorAll('.popGo').forEach(b => b.onclick = e => { e.stopPropagation(); go(b.dataset.c); });
+    g.addEventListener('click', e => { if (!e.target.closest('.orbW')) g.querySelectorAll('.orbW.sel').forEach(x => x.classList.remove('sel')); });
     document.getElementById('hubOut').onclick = () => window.__ghSignOut();
   };
   const openCourse = (code, H, c) => {
@@ -892,14 +910,14 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
   const pick = (code, H) => {
     const open = H.courses.filter(c => !c.soon);
     if (!open.length) { gate(T('No course is open for this account yet.', 'لسه مفيش مادة مفتوحة للحساب ده.')); return; }
-    let want = ''; try { want = localStorage.getItem(HK) || ''; } catch (e) {}
+    let want = ''; try { want = sessionStorage.getItem(HK) || ''; } catch (e) {} /* Mo: a fresh open always lands on the hub; only a reload inside the same tab stays in the course */
     const force = /[?&]hub=1/.test(location.search);
     const c = open.find(x => x.id === want);
     if (!force && c) return openCourse(code, H, c);
     if (!force && open.length === 1 && !H.admin) return openCourse(code, H, open[0]);
     chooser(code, H);
   };
-  window.__hubSwitch = () => { try { localStorage.removeItem(HK); } catch (e) {} location.href = location.pathname + '?hub=1'; };
+  window.__hubSwitch = () => { try { localStorage.removeItem(HK); sessionStorage.removeItem(HK); } catch (e) {} location.href = location.pathname + '?hub=1'; };
   function start(code) {
     const fresh = window.__apiCall('hub', [code, 'beta']).then(H => { if (H && H.courses) { iput('hub', H); return H; } throw new Error('nohub'); });
     iget('hub').then(H => {
